@@ -19,7 +19,11 @@
 - CGD LDA — site institucional para empresa de gráfica e design (HTML, CSS, JavaScript).
 - Converta — site institucional para consultoria em Recursos Humanos e Advocacia (HTML, CSS, JavaScript).
 - Vitala Clínica Geral — site para clínica médica em Luanda, com marcação de consultas (HTML, CSS, JavaScript).
-- Kilunji Editora — site institucional para editora angolana, com catálogo de livros, autores, lançamentos, pontos de venda, revista científica e submissão de manuscritos (HTML, CSS, JavaScript).
+- Kilunji Editora (https://kilunji.ao) — site institucional e painel de gestão para editora angolana: catálogo de livros, autores, lançamentos, revista científica e submissão de manuscritos (Laravel, Livewire, MySQL).
+- Kidelícia (https://blog.wilsonvicente.com) — blog de receitas com categorias, pesquisa e receitas em destaque (WordPress, Elementor).
+- Luicombero (https://luicombero.wilsonvicente.com) — blog de tecnologia, negócios e marketing digital (WordPress, Elementor).
+- Pedro Cabral — Gestão de Tráfego (https://gestor.wilsonvicente.com) — landing page para gestor de tráfego pago (WordPress, Elementor).
+- Residencial Majestic (https://imobiliaria.wilsonvicente.com) — landing page de lançamento imobiliário (WordPress, Elementor).
 
 ## Clientes e parceiros
 
