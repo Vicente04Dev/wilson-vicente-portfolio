@@ -59,7 +59,8 @@
 
   /* Ligação activa na navegação, conforme a secção visível
      ======================================================================== */
-  const navLinks = $$('.nav a');
+  // Só as ligações internas (#secção); nas páginas de serviço apontam para /#secção
+  const navLinks = $$('.nav a').filter((link) => link.getAttribute('href').startsWith('#'));
   if ('IntersectionObserver' in window) {
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -121,7 +122,7 @@
     && navigator.pdfViewerEnabled !== false
     && typeof cvDialog.showModal === 'function';
 
-  $$('[data-cv-view]').forEach((link) => {
+  if (cvDialog) $$('[data-cv-view]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (!canShowPdfInline()) return;
       event.preventDefault();
@@ -129,10 +130,12 @@
       cvDialog.showModal();
     });
   });
-  $('#cv-dialog-close').addEventListener('click', () => cvDialog.close());
-  cvDialog.addEventListener('click', (event) => {
-    if (event.target === cvDialog) cvDialog.close();
-  });
+  if (cvDialog) {
+    $('#cv-dialog-close').addEventListener('click', () => cvDialog.close());
+    cvDialog.addEventListener('click', (event) => {
+      if (event.target === cvDialog) cvDialog.close();
+    });
+  }
 
   /* Filtro do portfólio
      ======================================================================== */
@@ -238,13 +241,16 @@
     });
   };
 
-  /* Formulário de contacto (EmailJS)
+  /* Formulário de contacto
+     Envia para api/contacto.php, que entrega a mensagem pelo Resend em
+     wilson.vicente@wilsonvicente.com (a chave da API fica só no servidor).
      ======================================================================== */
   const form = $('#contact-form');
   const submit = $('#contact-submit');
   const submitIdle = $('#submit-idle');
   const submitBusy = $('#submit-busy');
-  const EMAILJS_ENDPOINT = 'https://api.emailjs.com/api/v1.0/email/send';
+  const CONTACT_ENDPOINT = 'api/contacto.php';
+  const startedAt = Date.now();
 
   const setSubmitting = (busy) => {
     submit.disabled = busy;
@@ -252,82 +258,68 @@
     submitBusy.hidden = !busy;
   };
 
-  form.addEventListener('submit', async (event) => {
+  const FIELD_ERRORS = {
+    name: 'Indique o seu nome.',
+    email: 'Verifique o endereço de email.',
+    phone: 'Verifique o número de telefone.',
+    service: 'Escolha o tipo de projecto.',
+    message: 'Escreva uma mensagem com pelo menos 10 caracteres.',
+  };
+
+  if (form) form.addEventListener('submit', async (event) => {
     event.preventDefault();
     setSubmitting(true);
 
-    const { serviceId, templateId, publicKey, toEmail } = window.EMAILJS_CONFIG || {};
-    const notConfigured = [serviceId, templateId, publicKey].some(
-      (value) => !value || value.startsWith('cole_aqui'),
-    );
-
-    if (notConfigured) {
-      showToast({
-        title: 'Formulário não configurado',
-        description: 'Configure as credenciais do EmailJS em js/config.js.',
-        error: true,
-      });
-      setSubmitting(false);
-      return;
-    }
-
     const data = new FormData(form);
-    const name = data.get('name').trim();
-    const email = data.get('email').trim();
-    const phone = data.get('phone').trim() || '—';
-    const service = data.get('service');
-    const originalMessage = data.get('message').trim();
-
-    // O template do EmailJS pode não usar todas as variáveis: os dados do contacto
-    // seguem também dentro da mensagem, para chegarem sempre ao email.
-    const message = [
-      originalMessage,
-      '',
-      '— Dados do contacto —',
-      `Nome: ${name}`,
-      `Email: ${email}`,
-      `Telefone: ${phone}`,
-      `Tipo de projecto: ${service}`,
-    ].join('\n');
+    const payload = {
+      name: data.get('name').trim(),
+      email: data.get('email').trim(),
+      phone: data.get('phone').trim(),
+      service: data.get('service'),
+      message: data.get('message').trim(),
+      website: data.get('website') || '',
+      started: startedAt,
+    };
 
     try {
-      const response = await fetch(EMAILJS_ENDPOINT, {
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          service_id: serviceId,
-          template_id: templateId,
-          user_id: publicKey,
-          template_params: {
-            name,
-            email,
-            phone,
-            service,
-            message,
-            original_message: originalMessage,
-            title: `Pedido de orçamento: ${service} — ${name}`,
-            time: new Date().toLocaleString('pt-PT', { timeZone: 'Africa/Luanda', dateStyle: 'long', timeStyle: 'short' }),
-            // Nomes alternativos usados com frequência em templates do EmailJS
-            from_name: name,
-            from_email: email,
-            user_name: name,
-            user_email: email,
-            to_email: toEmail,
-            reply_to: email,
-          },
-        }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error(`EmailJS: ${response.status}`);
+      const result = await response.json().catch(() => ({}));
 
-      showToast({
-        title: 'Mensagem enviada com sucesso!',
-        description: 'Obrigado pelo contacto. Respondo-lhe em breve.',
-      });
-      form.reset();
+      if (response.ok && result.ok) {
+        showToast({
+          title: 'Mensagem enviada com sucesso!',
+          description: 'Obrigado pelo contacto. Enviei-lhe uma confirmação por email e respondo em breve.',
+        });
+        form.reset();
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', { form_name: 'contacto', project_type: payload.service });
+        }
+      } else if (response.status === 422 && Array.isArray(result.fields)) {
+        const first = result.fields[0];
+        showToast({
+          title: 'Verifique o formulário',
+          description: result.fields.map((f) => FIELD_ERRORS[f]).filter(Boolean).join(' '),
+          error: true,
+        });
+        const field = form.elements[first];
+        if (field) field.focus();
+      } else if (response.status === 429) {
+        showToast({
+          title: 'Demasiados envios seguidos',
+          description: 'Aguarde alguns minutos ou fale comigo pelo WhatsApp: +244 951 548 552.',
+          error: true,
+        });
+      } else {
+        throw new Error(`contacto: ${response.status}`);
+      }
     } catch {
       showToast({
         title: 'Não foi possível enviar a mensagem',
-        description: 'Por favor, tente pelo WhatsApp: +244 931 601 440.',
+        description: 'Por favor, tente pelo WhatsApp: +244 951 548 552.',
         error: true,
       });
     }
@@ -337,5 +329,6 @@
 
   /* Ano do rodapé
      ======================================================================== */
-  $('#year').textContent = new Date().getFullYear();
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
 })();

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://wilsonvicente.com/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://wilsonvicente.com/assets/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://wilsonvicente.com/assets/portfolio/recrutamento.webp</image:loc></image:image>
     <image:image><image:loc>https://wilsonvicente.com/assets/portfolio/residencial.webp</image:loc></image:image>
@@ -15,5 +15,21 @@
     <image:image><image:loc>https://wilsonvicente.com/assets/portfolio/luicombero.webp</image:loc></image:image>
     <image:image><image:loc>https://wilsonvicente.com/assets/portfolio/pedro-cabral.webp</image:loc></image:image>
     <image:image><image:loc>https://wilsonvicente.com/assets/portfolio/residencial-majestic.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://wilsonvicente.com/criacao-de-sites/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://wilsonvicente.com/lojas-virtuais/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://wilsonvicente.com/sistemas-web/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://wilsonvicente.com/quanto-custa-um-site-em-angola/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

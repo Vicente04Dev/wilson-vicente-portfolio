@@ -19,7 +19,7 @@ index.html            Página principal (conteúdo, SEO e dados estruturados)
 404.html              Página de erro
 css/styles.css        Estilos, organizados por secções; cores do tema escuro e claro no topo
 js/main.js            Tema, menu, filtro do portfólio, FAQ e formulário de contacto
-js/config.js          Credenciais públicas do EmailJS e email de destino do formulário
+api/contacto.php      Envio do formulário pelo Resend (a chave fica fora do site)
 assets/portfolio/     Capturas dos projectos (WebP)
 assets/og-image.jpg   Imagem de partilha em redes sociais e WhatsApp
 favicon.*, icon-*.png, apple-touch-icon.png, site.webmanifest
@@ -40,17 +40,36 @@ Para acrescentar um cliente: criar o `.webp` no mesmo formato e copiar um `<li c
 
 Os depoimentos da secção `#depoimentos` são **fictícios** (exemplos). Substitua-os por depoimentos reais, com autorização dos clientes, antes de divulgar o site. Não os acrescente aos dados estruturados (JSON-LD): o Google penaliza avaliações que não sejam verificáveis.
 
-## Formulário de contacto (EmailJS)
+## Formulário de contacto (Resend)
 
-O formulário envia as mensagens pelo [EmailJS](https://www.emailjs.com/), configurado em `js/config.js`.
+O formulário envia para `api/contacto.php`, que entrega a mensagem pelo [Resend](https://resend.com) em **wilson.vicente@wilsonvicente.com** (com "Responder" para o email do visitante) e envia ao visitante uma confirmação de recepção.
 
-O email de destino é definido no painel do EmailJS. Em **Email Templates**, no template usado, o campo **To Email** deve ter `{{to_email}}` (ou directamente `wilson.vicente@wilsonvicente.com`) e o campo **Reply To** deve ter `{{reply_to}}`.
+A chave da API **não está no Git**: fica no servidor em `~/domains/wilsonvicente.com/private/resend.php` (fora de `public_html`):
 
-A chave do EmailJS em `js/config.js` é pública por natureza: fica sempre visível no browser de quem visita o site.
+```php
+<?php return ['api_key' => 're_…', 'to' => 'wilson.vicente@wilsonvicente.com', 'domain' => 'wilsonvicente.com'];
+```
+
+Para trocar a chave basta editar esse ficheiro. Protecções: só aceita pedidos do próprio site, campo-armadilha contra robôs, validação de todos os campos e limite de 5 envios por IP em 10 minutos (20 por dia). Registo de envios (sem o conteúdo das mensagens) em `private/logs/contacto.log`.
+
+Os WordPress dos subdomínios enviam pelo mesmo Resend através do mu-plugin `servidor/wordpress-mu-plugins/resend-mailer.php`, instalado em `wp-content/mu-plugins/` de cada um (remetente `<subdominio>@wilsonvicente.com`). A pasta `servidor/` é só referência: não é publicada.
+
+## Páginas de serviço (SEO)
+
+Além da página inicial há quatro páginas pensadas para pesquisas concretas no Google e em assistentes de IA:
+
+- `criacao-de-sites/` — criação de sites em Luanda e Angola
+- `lojas-virtuais/` — lojas virtuais e pagamentos em Angola
+- `sistemas-web/` — sistemas à medida e plataformas de reservas (`#reservas`)
+- `quanto-custa-um-site-em-angola/` — guia de preços
+
+Usam o mesmo `css/styles.css` e `js/main.js`, com endereços absolutos (`/css/...`). Se mudar preços, prazos ou contactos, actualize também estas páginas, os dados estruturados (JSON-LD) do `index.html`, o `llms.txt` e a data `dateModified`.
+
+O ficheiro `e8a0da0919ea62e05b2a8ae48d5deeb6.txt` é a chave do [IndexNow](https://www.indexnow.org/) (avisa o Bing e outros motores quando há páginas novas). Não o apague.
 
 ## Publicar
 
-Envie todos os ficheiros desta pasta (excepto `.git`) para a raiz do domínio, por exemplo em `public_html` na Hostinger. Configure a página de erro 404 do alojamento para usar `404.html`.
+Envie todos os ficheiros desta pasta (excepto `.git` e `servidor/`) para a raiz do domínio, por exemplo em `public_html` na Hostinger. Configure a página de erro 404 do alojamento para usar `404.html`.
 
 Os endereços absolutos (link canónico, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt` e dados estruturados) usam `https://wilsonvicente.com/`. Se o domínio for outro, actualize-os.
 

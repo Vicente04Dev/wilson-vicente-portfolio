@@ -4,12 +4,20 @@
 
 ## Serviços
 
-- Sites institucionais: websites profissionais que transmitem credibilidade e reforçam a presença digital da empresa. A partir de 150.000 Kz; até 5 páginas, design responsivo, SEO básico, formulário de contacto, certificado SSL, entrega em até 15 dias.
-- Lojas virtuais: e-commerce completo, com pagamentos integrados (incluindo métodos de pagamento locais), gestão de encomendas e stock e painel de administração. A partir de 350.000 Kz.
-- Sistemas web à medida: painéis de gestão, autenticação segura, integração com APIs, relatórios e dashboards. Orçamento sob consulta.
-- Plataformas de reservas: agendamento online para serviços, hotéis, restaurantes e consultórios.
+- Sites institucionais: websites profissionais que transmitem credibilidade e reforçam a presença digital da empresa. A partir de 259.999 Kz; domínio e hospedagem incluídos, até 5 páginas, design responsivo, SEO básico, formulário de contacto, certificado SSL, entrega em 10 a 15 dias úteis. Detalhes: https://wilsonvicente.com/criacao-de-sites/
+- Lojas virtuais: e-commerce completo, com pagamentos integrados (incluindo métodos de pagamento locais), gestão de encomendas e stock e painel de administração. A partir de 589.999 Kz; catálogo ilimitado e 30 dias de suporte; prazo típico de 3 a 6 semanas. Detalhes: https://wilsonvicente.com/lojas-virtuais/
+- Sistemas web à medida: painéis de gestão, autenticação segura, integração com APIs, relatórios e dashboards. Orçamento sob consulta, por fases. Detalhes: https://wilsonvicente.com/sistemas-web/
+- Plataformas de reservas: agendamento online para serviços, hotéis, restaurantes e consultórios. Detalhes: https://wilsonvicente.com/sistemas-web/#reservas
 - Sites de notícias e blogs profissionais.
 - Optimização SEO e performance incluídas em todos os projectos.
+
+## Páginas principais
+
+- [Início e portfólio](https://wilsonvicente.com/): apresentação, serviços, projectos, preços, processo e contacto.
+- [Criação de sites em Luanda e Angola](https://wilsonvicente.com/criacao-de-sites/): o que inclui um site institucional, preço, prazo e exemplos.
+- [Lojas virtuais em Angola](https://wilsonvicente.com/lojas-virtuais/): e-commerce, pagamentos em Angola, loja virtual vs redes sociais.
+- [Sistemas web à medida](https://wilsonvicente.com/sistemas-web/): sistemas em Laravel, plataformas de reservas e casos reais.
+- [Quanto custa um site em Angola em 2026](https://wilsonvicente.com/quanto-custa-um-site-em-angola/): tabela de preços, factores que mudam o preço e custos recorrentes.
 
 ## Projectos realizados
 
@@ -47,6 +55,9 @@ Pagamento por fases (entrada no início e restante na entrega), em Kwanzas (Kz),
 - Nome completo: Wilson Vicente Lucas Bumba
 - Currículo (PDF): https://wilsonvicente.com/assets/Curriculo_Wilson_Vicente_Desenvolvedor_Web.pdf
 - Site: https://wilsonvicente.com/
+- GitHub: https://github.com/vicente04dev
 - Email: wilson.vicente@wilsonvicente.com
-- Telefone e WhatsApp: +244 931 601 440
+- Telefone e WhatsApp: +244 951 548 552
 - Localização: Luanda, Angola
+
+Última actualização: 2026-12-01.
