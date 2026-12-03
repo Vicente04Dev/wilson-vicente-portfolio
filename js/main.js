@@ -122,11 +122,25 @@
     && navigator.pdfViewerEnabled !== false
     && typeof cvDialog.showModal === 'function';
 
+  // A mesma janela mostra o currículo ou o portfólio: título, PDF e botão de descarga seguem a ligação clicada
+  const cvTitle = $('#cv-dialog-title');
+  const cvDownload = $('#cv-dialog-download');
   if (cvDialog) $$('[data-cv-view]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (!canShowPdfInline()) return;
       event.preventDefault();
-      if (!cvFrame.getAttribute('src')) cvFrame.src = `${link.getAttribute('href')}#view=FitH`;
+      const href = link.getAttribute('href');
+      const title = link.dataset.pdfTitle || 'Currículo — Wilson Vicente';
+      if (cvFrame.dataset.pdf !== href) {
+        cvFrame.dataset.pdf = href;
+        cvFrame.src = `${href}#view=FitH`;
+        cvFrame.title = `${title} (PDF)`;
+      }
+      if (cvTitle) cvTitle.textContent = title;
+      if (cvDownload) {
+        cvDownload.href = href;
+        cvDownload.setAttribute('download', href.split('/').pop());
+      }
       cvDialog.showModal();
     });
   });

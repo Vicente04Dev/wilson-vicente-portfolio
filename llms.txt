@@ -54,6 +54,7 @@ Pagamento por fases (entrada no início e restante na entrega), em Kwanzas (Kz),
 
 - Nome completo: Wilson Vicente Lucas Bumba
 - Currículo (PDF): https://wilsonvicente.com/assets/Curriculo_Wilson_Vicente_Desenvolvedor_Web.pdf
+- Portfólio (PDF): https://wilsonvicente.com/assets/Portfolio-Wilson-Vicente.pdf
 - Site: https://wilsonvicente.com/
 - GitHub: https://github.com/vicente04dev
 - Email: wilson.vicente@wilsonvicente.com
